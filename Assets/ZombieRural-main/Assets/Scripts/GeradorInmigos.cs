@@ -65,18 +65,18 @@ public class GeradorInimigos : MonoBehaviour
         {
             if (jogador != null)
             {
-                // Calcula a direção até o jogador
+                
                 Vector2 direcao = ((Vector2)jogador.position - rb.position).normalized;
 
-                // Move o inimigo
+                
                 rb.MovePosition(rb.position + direcao * velocidade * Time.fixedDeltaTime);
 
-                // Calcula a velocidade real com base no deslocamento
+                
                 Vector2 deslocamento = rb.position - posicaoAnterior;
                 Vector2 velocidadeReal = deslocamento / Time.fixedDeltaTime;
                 posicaoAnterior = rb.position;
 
-                // Envia para o Animator (se existir)
+                
                 if (animator != null)
                 {
                     Vector2 moveDir = velocidadeReal.normalized;
